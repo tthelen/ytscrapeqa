@@ -1,0 +1,7 @@
+body { background: #f5f7fa; }
+.table-container { max-height: 65vh; }
+#table { width: max-content; min-width: 100%; }
+#table th { background: #f8f9fa; position: sticky; top: 0; z-index: 1; }
+#table td textarea { min-width: 12rem; min-height: 4rem; resize: vertical; }
+#table td:first-child { white-space: nowrap; }
+.nav-tabs .nav-link { cursor: pointer; }

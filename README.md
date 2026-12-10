@@ -118,6 +118,12 @@ Build the image from this directory:
 docker build -t ytscrapeqa .
 ```
 
+Alternatively pull the pre-built public image via:
+
+```sh
+docker pull ghcr.io/bkuepker/ytscrapeqa:latest
+```
+
 Then run it via this command:
 
 ```sh

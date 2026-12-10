@@ -25,6 +25,9 @@ FILES = {
     "comments": ("comments.csv", ytscrapeqa.COMMENT_FIELDS),
     "results": ("coded_comments.csv", ytscrapeqa.COMMENT_FIELDS),
 }
+ALLOWED_HOSTS = {"localhost", "127.0.0.1", "::1"} | {
+    h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()
+}
 
 
 class Cancelled(Exception):
@@ -113,7 +116,7 @@ def create_app(data_dir=None):
     @app.before_request
     def protect_local_app():
         host = urlsplit("//" + request.host).hostname
-        if host not in ("localhost", "127.0.0.1", "::1"):
+        if host not in ALLOWED_HOSTS:
             abort(403)
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("Origin")
@@ -252,4 +255,8 @@ def create_app(data_dir=None):
 
 
 if __name__ == "__main__":
-    create_app().run(host="127.0.0.1", port=5555, debug=False, threaded=True)
+    create_app(os.environ.get("DATA_DIR")).run(
+        host=os.environ.get("HOST", "127.0.0.1"),
+        port=int(os.environ.get("PORT", "5555")),
+        debug=False, threaded=True,
+    )

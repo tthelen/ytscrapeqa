@@ -109,3 +109,40 @@ may require a current yt-dlp version. This tool does not configure YouTube
 authentication, so videos that require it may not be accessible.
 Use and retain data in accordance with applicable YouTube terms, privacy
 requirements, and research ethics.
+
+## Docker deployment
+
+Build the image from this directory:
+
+```sh
+docker build -t ytscrapeqa .
+```
+
+Then run it via this command:
+
+```sh
+docker run -d --name ytscrapeqa \
+  -p HOST_IP:HOST_PORT:5555 \
+  -v HOST_PATH:/data \
+  -e ALLOWED_HOSTS=HOST_IP \
+  -e OPENAI_API_KEY=YOUR_API_KEY
+  --restart unless-stopped \
+  ytscrapeqa
+```
+
+Replace HOST_IP, HOST_PORT and HOST_PATH with the respective values for your host machine. Optionally set YOUR_API_KEY or remove the env variable and enter it in the WebUI.
+
+### Data directory permissions
+
+The container runs as a non-root user. The host folder must be writable by it:
+
+```bash
+mkdir -p HOST_PATH
+chown 1000:1000 HOST_PATH
+```
+
+Alternatively, run the container with `--user $(id -u):$(id -g)`.
+
+### Security
+
+The app has **no authentication**. Don't expose it to the internet. Keep it on your LAN or behind a VPN.
